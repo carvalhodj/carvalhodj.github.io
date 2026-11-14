@@ -7,6 +7,8 @@ Trabalho com desenvolvimento de software profissionalmente desde 2017. Comecei c
 
 Alguns anos depois, ganhei experiência com máquinas POS trabalhando em uma fintech, desenvolvendo aplicações em C/C++ e para máquinas Android. Participei de decisões de arquitetura quando alguns projetos foram refatorados ou recomeçados.
 
+Gosto sempre de estar atualizado frente as novas tecnologias, principalmente as que estou atuando ou que me chamam a atenção.
+
 ## Experiência
 
 {{< experience >}}
