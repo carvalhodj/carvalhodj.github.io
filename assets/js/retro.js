@@ -360,8 +360,11 @@
     var docs = null, loading = null, results = [], active = -1, returnFocus = null;
 
     var shortcut = IS_MAC ? "⌘K" : "Ctrl K";
+    // The header badge uses the terminal's caret notation off macOS: "Ctrl K"
+    // is wide enough to push the toggles onto a second row.
+    var badge = IS_MAC ? "⌘K" : "^K";
     document.querySelectorAll("[data-search-kbd]").forEach(function (kbd) {
-      kbd.textContent = shortcut;
+      kbd.textContent = badge;
     });
     document.querySelectorAll("[data-search-open]").forEach(function (button) {
       button.setAttribute("title", tr("search_title", "Search ({shortcut})", { shortcut: shortcut }));
