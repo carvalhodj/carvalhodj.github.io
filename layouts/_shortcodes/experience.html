@@ -7,8 +7,15 @@
     <span class="row-meta">{{ .period }}</span>
     <div>
       <p class="timeline-role">{{ .role }} <span class="timeline-at">@ {{ .company }}</span></p>
+      {{- /* One topic per line of the summary, each ending with a period. */}}
       {{- with .summary }}
-      <p class="timeline-summary">{{ . }}</p>
+      <ul class="timeline-summary timeline-topics">
+        {{- range split . "\n" }}
+        {{- with strings.TrimSpace . }}
+        <li>{{ . }}{{ if not (strings.HasSuffix . ".") }}.{{ end }}</li>
+        {{- end }}
+        {{- end }}
+      </ul>
       {{- end }}
     </div>
   </li>

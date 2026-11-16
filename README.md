@@ -148,6 +148,16 @@ with `hugo new content blog/2026-01-31-my-post.md`.
 
 Projects with `featured: true` appear on the home page.
 
+In `data/experience.yml`, a job's `summary` is shown as a list of topics.
+Put each topic on its own line, using a `|` block so YAML keeps the line
+breaks; a topic that doesn't end with a period gets one:
+
+```yaml
+summary: |
+  First topic.
+  Second topic.
+```
+
 Post tags are collected on `/tags/`. Selecting a tag, or following a tag link
 from a post, filters the page to that tag's posts. The URL looks like
 `/tags/#reliability`, so filtered views can be shared. Each tag also has its

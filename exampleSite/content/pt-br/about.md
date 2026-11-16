@@ -9,6 +9,8 @@ Alguns anos depois, ganhei experiência com máquinas POS trabalhando em uma fin
 
 Gosto sempre de estar atualizado frente as novas tecnologias, principalmente as que estou atuando ou que me chamam a atenção.
 
+As experiências aqui descritas são apenas um resumo. Favor verificar meu perfil no LinkedIn para obter mais detalhes.
+
 ## Experiência
 
 {{< experience >}}
