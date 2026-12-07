@@ -1,0 +1,7 @@
+{{- /*
+  The "$ command" line above a page title. Takes the page and a default
+  command; `prompt` in the page's front matter replaces the default.
+*/ -}}
+{{- with .page.Params.prompt | default .command }}
+<p class="prompt-line" aria-hidden="true"><span class="ps1">$</span> {{ . }}</p>
+{{- end }}

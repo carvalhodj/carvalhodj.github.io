@@ -1,6 +1,7 @@
 {{ define "main" }}
 <section class="page">
   <header class="page-header">
+    {{- partial "prompt-line.html" (dict "page" . "command" "ls ~/blog") }}
     <h1 class="page-title">{{ .Title | default "Blog" }}</h1>
     {{- with .Description }}
     <p class="page-lede">{{ . }}</p>

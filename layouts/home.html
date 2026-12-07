@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $opts := partial "options.html" . }}
 <section class="hero">
-  <p class="prompt-line" aria-hidden="true"><span class="ps1">$</span> whoami</p>
+  {{- partial "prompt-line.html" (dict "page" . "command" "whoami") }}
   <h1 class="hero-title">{{ .Params.headline | default $opts.author }}</h1>
   {{- with .Params.role }}
   <p class="hero-role">{{ . }}</p>

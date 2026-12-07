@@ -148,6 +148,11 @@ with `hugo new content blog/2026-01-31-my-post.md`.
 
 Projects with `featured: true` appear on the home page.
 
+The home, about, contact and list pages show a shell command above their
+title (`$ whoami`, `$ cat about.md`, `$ ls ~/blog`, `$ mail <user>`). Set
+`prompt` in a page's front matter to use a different command, e.g.
+`prompt: "cat cv.txt"`. Posts, projects and single tag pages have none.
+
 In `data/experience.yml`, a job's `summary` is shown as a list of topics.
 Put each topic on its own line, using a `|` block so YAML keeps the line
 breaks; a topic that doesn't end with a period gets one:

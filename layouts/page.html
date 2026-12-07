@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="page">
   <header class="page-header">
+    {{- with .File }}{{ partial "prompt-line.html" (dict "page" $ "command" (printf "cat %s" .LogicalName)) }}{{ end }}
     <h1 class="page-title">{{ .Title }}</h1>
     {{- with .Description }}
     <p class="page-lede">{{ . }}</p>

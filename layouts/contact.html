@@ -1,6 +1,7 @@
 {{ define "main" }}
 <section class="page">
   <header class="page-header">
+    {{- partial "prompt-line.html" (dict "page" . "command" (printf "mail %s" (partial "options.html" .).prompt_user)) }}
     <h1 class="page-title">{{ .Title | default "Contact" }}</h1>
     {{- with .Description }}
     <p class="page-lede">{{ . }}</p>
