@@ -23,10 +23,10 @@ Ported from the Jekyll version of the same theme.
 
 ## Running locally
 
-The site in `exampleSite/` uses the theme from this folder:
+The site in `carvalhodjWebsite/` uses the theme from this folder:
 
 ```sh
-cd exampleSite
+cd carvalhodjWebsite
 hugo server
 ```
 
@@ -57,7 +57,7 @@ assets/js/retro.js  theme/font toggles, code block bars + copy button
 static/fonts/       IBM BIOS webfont (CC BY-SA 4.0)
 i18n/               interface strings, one file per language
 archetypes/         front matter for `hugo new content blog/…` and `projects/…`
-exampleSite/        a complete bilingual site using the theme
+carvalhodjWebsite/  a complete bilingual site using the theme
 ```
 
 To change a single file of the theme (say, the palette), copy it to the
@@ -73,7 +73,7 @@ theme = "retro-theme"
 ```
 
 Hugo doesn't take outputs, permalinks or highlighting settings from a theme,
-so copy this block from `exampleSite/hugo.toml` into your `hugo.toml`:
+so copy this block from `carvalhodjWebsite/hugo.toml` into your `hugo.toml`:
 
 ```toml
 [outputs]
@@ -212,8 +212,9 @@ index.
 ### Languages
 
 The example site ships in Brazilian Portuguese (the default, at `/`) and
-English (at `/en/`). The header shows the flag of the other language and
-links to the same page in it, or to that language's home when the page has no
+English (at `/en/`). The header shows the current language's `label` in a
+dropdown that lists every language by its `name`. Each links to the same page
+in that language, or to that language's home when the page has no
 translation.
 
 ```toml
@@ -221,11 +222,11 @@ defaultContentLanguage = "pt-br"
 
 [languages.pt-br]
   locale = "pt-BR"
-  label = "PT"                     # switcher label
+  label = "PT"                     # code shown in the switcher
   contentDir = "content/pt-br"
   weight = 1
   [languages.pt-br.params]
-    flag = "br"
+    name = "Português"             # name in the dropdown (defaults to label)
     regions = ["BR"]
 
 [languages.en]
@@ -234,7 +235,7 @@ defaultContentLanguage = "pt-br"
   contentDir = "content/en"
   weight = 2
   [languages.en.params]
-    flag = "uk"
+    name = "English"
     fallback = true
 ```
 
@@ -253,9 +254,8 @@ URLs, differ). Lists, tags, older/newer links and search only show content in
 the language being read.
 
 To add a language, add it to `languages` and add an `i18n/<lang>.yaml` (copy
-`en.yaml`). The `read_in_<lang>` lines label the switcher and are the same in
-every i18n file. The flags drawn are `br` and `uk`; any other `flag` value
-is shown as text. To drop a language, remove it from `languages`; with one
+`en.yaml`). The `read_in_<lang>` lines are the switcher's link titles and are
+the same in every i18n file. To drop a language, remove it from `languages`; with one
 language the switcher is hidden.
 
 **Automatic language.** Visitors are sent to the version for their region:
@@ -263,8 +263,8 @@ Brazil gets Portuguese, everyone else English. A static site can't see the
 visitor's IP, so the browser guesses the country from its time zone (any
 Brazilian zone), then from the browser language's region (`pt-BR`). A
 language's `regions` lists the countries that get it; everyone else gets the
-language marked `fallback = true`. Once a visitor picks a language with the
-flag, that choice is remembered and wins. Search engine crawlers are never
+language marked `fallback = true`. Once a visitor picks a language in the
+switcher, that choice is remembered and wins. Search engine crawlers are never
 redirected, and pages without a translation stay put. Turn it off with
 `params.retro.auto_language = false`.
 
@@ -289,7 +289,7 @@ only when the file exists, so add whichever you have:
 
 ## Deploying
 
-`.github/workflows/hugo.yml` builds `exampleSite/` with Hugo and Dart Sass and
+`.github/workflows/hugo.yml` builds `carvalhodjWebsite/` with Hugo and Dart Sass and
 deploys it to GitHub Pages on every push to `main`. In the repository
 settings, set Pages → Source to "GitHub Actions".
 

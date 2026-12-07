@@ -189,12 +189,29 @@
   // Shows the button once the page is scrolled past one screen.
 
   // --- Language --------------------------------------------------------------
-  // Picking a language with the flag overrides the region-based guess.
+  // Picking a language in the switcher overrides the region-based guess.
+  // The switcher is a <details> dropdown; close it on an outside click or Esc.
 
   function rememberLanguage() {
-    document.querySelectorAll(".lang-switch").forEach(function (link) {
+    document.querySelectorAll(".lang-menu a[hreflang]").forEach(function (link) {
       link.addEventListener("click", function () {
         write("retro:lang", link.getAttribute("hreflang"));
+      });
+    });
+
+    var menus = document.querySelectorAll(".lang-menu");
+    if (!menus.length) return;
+    document.addEventListener("click", function (event) {
+      menus.forEach(function (menu) {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      menus.forEach(function (menu) {
+        if (!menu.open) return;
+        menu.open = false;
+        menu.querySelector("summary").focus();
       });
     });
   }

@@ -2,9 +2,9 @@
 public/
 resources/_gen/
 .hugo_build.lock
-exampleSite/public/
-exampleSite/resources/
-exampleSite/.hugo_build.lock
+carvalhodjWebsite/public/
+carvalhodjWebsite/resources/
+carvalhodjWebsite/.hugo_build.lock
 
 # OS / editor
 .DS_Store

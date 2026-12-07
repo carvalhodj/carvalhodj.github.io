@@ -99,30 +99,102 @@
   padding: 0;
 }
 
-// Language switcher: the flag of the language it links to.
-.lang-switch {
-  text-decoration: none;
+// Language switcher: a dropdown showing the current language's code.
+.lang-menu {
+  position: relative;
 
-  .toggle-value {
-    min-width: 0;
+  > summary {
+    list-style: none;
+    gap: 0.35rem;
+    font-family: var(--font-bios);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] > summary {
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+
+  &[open] .lang-caret {
+    transform: rotate(180deg);
   }
 }
 
-.flag {
-  display: block;
-  width: 1.15rem;
-  height: 0.8rem;
-  border-radius: 2px;
-  outline: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
-  outline-offset: -1px;
+.lang-current {
+  color: var(--accent);
+  text-shadow: var(--glow-pink);
 }
 
-.flag--text {
-  width: auto;
-  height: auto;
-  outline: 0;
-  font-size: 0.75rem;
-  text-transform: uppercase;
+.lang-caret {
+  width: 0.55rem;
+  height: 0.35rem;
+  transition: transform 0.15s var(--ease);
+}
+
+.lang-list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 60;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--glow-box), 0 16px 40px -20px rgba(0, 0, 0, 0.45);
+}
+
+.lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.lang-item:hover,
+a.lang-item:focus-visible {
+  color: var(--fg);
+  background: var(--bg-soft);
+}
+
+// The current language: highlighted, with a marker before its name.
+.lang-item[aria-current] {
+  color: var(--fg);
+
+  .lang-name::before {
+    content: "\25CF";
+    display: inline-block;
+    width: 1rem;
+    margin-left: -1rem;
+    color: var(--accent);
+    font-size: 0.6em;
+    vertical-align: 0.15em;
+  }
+}
+
+// Room for the marker, so every name starts at the same place.
+.lang-name {
+  padding-left: 1rem;
+}
+
+.lang-code {
+  font-family: var(--font-bios);
+  font-size: 0.625rem;
+  color: var(--muted);
 }
 
 // Shows the current theme: moon in dark mode, sun in light mode.

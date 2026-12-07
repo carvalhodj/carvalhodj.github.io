@@ -48,20 +48,31 @@
       </button>
       {{- end }}
       {{- if gt (len hugo.Sites) 1 }}
-      {{- range hugo.Sites }}
-      {{- if ne .Language.Lang site.Language.Lang }}
-      {{- $url := (partial "translation.html" (dict "page" $ "site" .)).url }}
-      {{- if eq $.Kind "404" }}{{ $url = .Home.RelPermalink }}{{ end }}
-      {{- $code := partial "lang-code.html" .Language }}
-      {{- $label := .Language.Label | default $code }}
-      {{- $readIn := T (printf "read_in_%s" .Language.Lang) | default $label }}
-      <a class="toggle lang-switch" href="{{ $url }}" hreflang="{{ $code }}" lang="{{ $code }}"
-         aria-label="{{ $readIn }}" title="{{ $readIn }}">
-        {{- partial "flag.html" .Params.flag }}
-        <span class="toggle-value">{{ $label }}</span>
-      </a>
-      {{- end }}
-      {{- end }}
+      {{- /* A <details> dropdown: opens without JavaScript; retro.js closes it on an outside click or Esc. */}}
+      {{- $current := partial "lang-code.html" site.Language }}
+      <details class="lang-menu">
+        <summary class="toggle" aria-label="{{ T "language" }}: {{ site.Params.name | default site.Language.Label }}" title="{{ T "language" }}">
+          <span class="lang-current" lang="{{ $current }}">{{ site.Language.Label | default $current }}</span>
+          <svg class="lang-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </summary>
+        <ul class="lang-list">
+          {{- range hugo.Sites }}
+          {{- $code := partial "lang-code.html" .Language }}
+          {{- $label := .Language.Label | default $code }}
+          {{- $name := .Params.name | default $label }}
+          <li>
+          {{- if eq .Language.Lang site.Language.Lang }}
+            <span class="lang-item" lang="{{ $code }}" aria-current="true"><span class="lang-name">{{ $name }}</span><span class="lang-code">{{ $label }}</span></span>
+          {{- else }}
+            {{- $url := (partial "translation.html" (dict "page" $ "site" .)).url }}
+            {{- if eq $.Kind "404" }}{{ $url = .Home.RelPermalink }}{{ end }}
+            {{- $readIn := T (printf "read_in_%s" .Language.Lang) | default $name }}
+            <a class="lang-item" href="{{ $url }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ $readIn }}"><span class="lang-name">{{ $name }}</span><span class="lang-code">{{ $label }}</span></a>
+          {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </details>
       {{- end }}
       <button class="toggle toggle--icon" type="button" data-toggle="theme" aria-label="{{ T "switch_theme" }}" title="{{ T "switch_theme" }}">
         <svg class="theme-icon theme-icon--sun" viewBox="0 0 16 16" aria-hidden="true">

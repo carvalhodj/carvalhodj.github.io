@@ -6,7 +6,7 @@ title = "Daniel Carvalho"
 defaultContentLanguage = "pt-br"   # served from the site root
 capitalizeListTitles = false        # show tags as written (#reliability)
 
-# The theme is the repository this exampleSite lives in.
+# The theme is the repository this site lives in.
 [module]
   replacements = "retro-theme -> ../.."
   [[module.imports]]
@@ -50,7 +50,7 @@ capitalizeListTitles = false        # show tags as written (#reliability)
     scanlines = true             # faint CRT scanlines (dark mode only)
     search = true                # search button + ⌘K / Ctrl+K / "/" shortcuts
     back_to_top = true           # floating "back to top" button after scrolling
-    auto_language = true         # Brazil gets Portuguese, everyone else English (until they pick a flag)
+    auto_language = true         # Brazil gets Portuguese, everyone else English (until they pick one)
     cursor = "underscore"        # blinking cursor: column (█) | bar (|) | underscore (_)
 
     [params.retro.prompt]        # header brand: <user>@<host>:~$ <cursor>
@@ -62,7 +62,8 @@ capitalizeListTitles = false        # show tags as written (#reliability)
 # ---------------------------------------------------------------------------
 # Languages
 # ---------------------------------------------------------------------------
-# The header switcher shows the flag and `label` of each other language.
+# The header shows the current language's `label` in a dropdown that lists every
+# language by its `name`.
 # Interface strings live in the theme's i18n/ folder. Remove all
 # but one language to hide the switcher.
 # `regions`: visitors from these countries get this language. `fallback`: the
@@ -73,7 +74,7 @@ capitalizeListTitles = false        # show tags as written (#reliability)
   contentDir = "content/pt-br"
   weight = 1
   [languages.pt-br.params]
-    flag = "br"
+    name = "Português"
     regions = ["BR"]
 
 [languages.en]
@@ -82,7 +83,7 @@ capitalizeListTitles = false        # show tags as written (#reliability)
   contentDir = "content/en"
   weight = 2
   [languages.en.params]
-    flag = "uk"
+    name = "English"
     fallback = true
 
 # ---------------------------------------------------------------------------

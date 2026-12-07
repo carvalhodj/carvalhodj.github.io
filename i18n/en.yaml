@@ -5,6 +5,7 @@
 # Keep the same lines in every file.
 read_in_en: "Read in English"
 read_in_pt-br: "Ler em português"
+language: "Language"
 
 skip_to_content: "Skip to content"
 home: "home"

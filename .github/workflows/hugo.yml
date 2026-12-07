@@ -1,4 +1,4 @@
-# Builds exampleSite (the site this theme ships with) and deploys it to
+# Builds carvalhodjWebsite (the site this theme ships with) and deploys it to
 # GitHub Pages. In the repository settings, set Pages → Source to
 # "GitHub Actions".
 name: Deploy Hugo site to Pages
@@ -50,11 +50,11 @@ jobs:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
         run: |
-          hugo --gc --minify --source exampleSite --baseURL "${{ steps.pages.outputs.base_url }}/"
+          hugo --gc --minify --source carvalhodjWebsite --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./exampleSite/public
+          path: ./carvalhodjWebsite/public
 
   # Deployment job
   deploy:
