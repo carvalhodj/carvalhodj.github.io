@@ -1,6 +1,6 @@
 {{- $opts := partial "options.html" . -}}
 <!doctype html>
-<html lang="{{ partial "lang-code.html" site.Language }}">
+<html lang="{{ partial "lang-code.html" site.Language }}" data-palette="{{ $opts.palette }}">
 <head>
   {{- partial "head.html" . }}
 </head>

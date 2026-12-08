@@ -113,6 +113,7 @@ In `hugo.toml`:
     url = "https://github.com/you"
 
   [params.retro]
+    palette = "miami"            # dark-mode colours: miami (pink/cyan) | vhs (cyan/orange)
     default_font = "plex"        # plex | helvetica | inter | dm-sans | miranda
     font_toggle = true           # set false once you've decided on a typeface
     scanlines = true             # faint CRT lines in dark mode

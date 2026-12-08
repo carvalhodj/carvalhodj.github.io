@@ -45,6 +45,7 @@ capitalizeListTitles = false        # show tags as written (#reliability)
   # Retro theme options
   # -------------------------------------------------------------------------
   [params.retro]
+    palette = "vhs"              # dark-mode colours: miami (pink/cyan) | vhs (cyan/orange, C64 + VHS boxes)
     default_font = "miranda"     # plex | helvetica | inter | dm-sans | miranda
     font_toggle = false          # show the typeface switcher in the header
     scanlines = true             # faint CRT scanlines (dark mode only)

@@ -91,6 +91,50 @@
   --syn-deleted: #ff6b8b;
 }
 
+// Dark palette "vhs": the Miami night above, recoloured after the Commodore 64
+// (indigo screen, light-blue text, cyan) and the neon stripes on 80s VHS boxes:
+// electric cyan, pale C64 cyan and sunset orange in place of pink, cyan and violet.
+// Applied on top of `dark`, so it only lists what changes.
+@mixin dark-vhs {
+  --bg: #0a0c24;            // C64 screen blue, after dark
+  --bg-soft: #121536;
+  --bg-code: #0f112e;
+  --fg: #eef0dc;            // VHS label paper
+  --fg-soft: #c9ccb0;
+  --muted: #8a8fb4;
+  --line: #1f2350;
+  --line-strong: #303670;
+
+  --accent: #2ee6ff;        // electric cyan
+  --accent-2: #aaffee;      // C64 cyan
+  --accent-3: #ff9a3c;      // sunset orange
+
+  --selection-bg: rgba(46, 230, 255, 0.3);
+  --selection-fg: #fff;
+
+  // The names predate this palette: "pink" glows the accent, "blue" the prompt.
+  --glow-pink: 0 0 4px rgba(46, 230, 255, 0.55), 0 0 14px rgba(46, 230, 255, 0.25);
+  --glow-blue: 0 0 4px rgba(170, 255, 238, 0.5), 0 0 14px rgba(170, 255, 238, 0.2);
+  --glow-box: 0 0 0 1px rgba(170, 255, 238, 0.06), 0 0 28px -10px rgba(46, 230, 255, 0.35);
+  --rule: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent-2) 50%, var(--accent-3) 80%, transparent);
+  --sky: radial-gradient(1100px 380px at 50% -220px, rgba(108, 94, 181, 0.22), transparent 70%),
+         radial-gradient(700px 260px at 85% -160px, rgba(46, 230, 255, 0.07), transparent 70%);
+
+  --syn-comment: #6b70a0;
+  --syn-keyword: #2ee6ff;
+  --syn-string: #aaffee;
+  --syn-number: #ff9a3c;
+  --syn-function: #8fb0ff;  // C64 light blue
+  --syn-type: #7ff0ff;
+  --syn-builtin: #5fd0ff;
+  --syn-attr: #b8f4ff;
+  --syn-tag: #2ee6ff;
+  --syn-operator: #c9ccb0;
+  --syn-punct: #8a8fb4;
+  --syn-inserted: #6ef2c0;
+  --syn-deleted: #ff6a5a;
+}
+
 :root {
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -129,9 +173,18 @@
   @include dark;
 }
 
+// The palette comes from params.retro.palette; the default is "miami".
+:root[data-palette="vhs"][data-theme="dark"] {
+  @include dark-vhs;
+}
+
 // No JavaScript: follow the operating system.
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     @include dark;
+  }
+
+  :root[data-palette="vhs"]:not([data-theme]) {
+    @include dark-vhs;
   }
 }

@@ -9,6 +9,7 @@
 {{- if not $user }}{{ $user = site.Title | default "user" | urlize }}{{ end }}
 {{- return dict
   "default_font" ($r.default_font | default "plex")
+  "palette" ($r.palette | default "miami")
   "font_toggle" (ne $r.font_toggle false)
   "scanlines" (ne $r.scanlines false)
   "search" (ne $r.search false)
