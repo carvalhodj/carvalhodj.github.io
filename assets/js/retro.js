@@ -178,8 +178,14 @@
     var header = document.querySelector(".site-header");
     if (!header) return;
 
+    // Compacting the header changes its height, and the browser's scroll
+    // anchoring moves scrollY by the same amount. With a single threshold
+    // that pushes scrollY back across it and the header flips every frame.
+    // The gap between the two thresholds must exceed that height change.
     var update = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      var y = window.scrollY;
+      if (y > 64) header.classList.add("is-scrolled");
+      else if (y <= 8) header.classList.remove("is-scrolled");
     };
     window.addEventListener("scroll", update, { passive: true });
     update();
