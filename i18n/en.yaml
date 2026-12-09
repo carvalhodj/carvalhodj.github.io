@@ -56,6 +56,11 @@ not_found_address: "The requested address could not be resolved:"
 not_found_hint: "Check the URL for typos, or the page may have moved."
 not_found_home: "Press any key to return home"
 
+# Callout labels (Markdown alerts: > [!INFO], > [!TIP], > [!WARNING]).
+callout_info: "info"
+callout_tip: "tip"
+callout_warning: "warning"
+
 # Used by retro.js. {placeholders} are filled in at runtime.
 js_theme_to_dark: "Switch to dark theme"
 js_theme_to_light: "Switch to light theme"

@@ -50,6 +50,30 @@ div.highlight {
   text-shadow: var(--glow-pink);
 }
 
+// ```python {file="hello.py"}: the file name sits right of the language.
+.code-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.code-lang {
+  flex-shrink: 0; // a long file name is cut short instead
+  white-space: nowrap;
+}
+
+.code-file {
+  overflow: hidden;
+  color: var(--fg-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: none; // file names are case-sensitive
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .code-copy {
   padding: 0.15rem 0.4rem;
   border: 0;

@@ -141,10 +141,23 @@
       var bar = document.createElement("div");
       bar.className = "code-bar";
 
+      // Language, then the file name when the fence gives one ({file="..."}).
+      var title = document.createElement("span");
+      title.className = "code-title";
+
       var label = document.createElement("span");
       label.className = "code-lang";
       label.textContent = lang;
-      bar.appendChild(label);
+      title.appendChild(label);
+
+      var file = block.getAttribute("data-file");
+      if (file) {
+        var name = document.createElement("span");
+        name.className = "code-file";
+        name.textContent = file;
+        title.appendChild(name);
+      }
+      bar.appendChild(title);
 
       if (navigator.clipboard) {
         var button = document.createElement("button");

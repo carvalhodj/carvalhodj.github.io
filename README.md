@@ -42,7 +42,8 @@ layouts/
   projects/   project list and project page
   _partials/  header, footer, head, seo, list partials, language helpers
   _shortcodes/ experience, education
-  _markup/    code block render hook (every block gets the terminal window)
+  _markup/    render hooks: code blocks (terminal window, file name) and
+              blockquotes (callouts from Markdown alerts)
   home.searchindex.json   search.json
   home.rss.xml            feed.xml (blog posts only)
 assets/css/retro/
@@ -180,6 +181,37 @@ the language and a copy button. A block without a language is labelled
 ...
 ```
 ````
+
+Add `file` to show a file name next to the language. Long names are cut
+short with an ellipsis on narrow screens:
+
+````md
+```python {file="hello.py"}
+...
+```
+````
+
+### Callouts
+
+Markdown alerts become callout boxes, for explaining a concept or adding an
+aside. Three kinds, each with its own color (`--callout-*` in
+`_tokens.scss`): `INFO`, `TIP` and `WARNING`. A title after the marker
+replaces the default label:
+
+```md
+> [!INFO] Virtual environments
+> uv creates `.venv` on its own; there is no need to activate it.
+
+> [!TIP]
+> Run scripts with `uv run`.
+
+> [!WARNING]
+> Never commit your `.env`.
+```
+
+GitHub's names work too: `NOTE` and `IMPORTANT` show as info, `CAUTION` as
+warning. Default labels are translated (`callout_*` in `i18n/`). A plain
+`>` quote stays a quote.
 
 ### Contact
 

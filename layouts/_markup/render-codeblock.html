@@ -1,2 +1,13 @@
-{{- /* Every fenced block gets the terminal window, even without a language ("text"). */ -}}
-{{- transform.Highlight .Inner (.Type | default "text") .Options -}}
+{{- /*
+  Every fenced block gets the terminal window, even without a language ("text").
+  An optional file attribute names the file in the window's title bar:
+
+    ```python {file="hello.py"}
+
+  retro.js reads it from data-file when it builds the bar.
+*/ -}}
+{{- $html := transform.Highlight .Inner (.Type | default "text") .Options -}}
+{{- with .Attributes.file -}}
+  {{- $html = replace $html `<div class="highlight"` (printf `<div class="highlight" data-file="%s"` (htmlEscape .)) 1 -}}
+{{- end -}}
+{{- $html | safeHTML -}}

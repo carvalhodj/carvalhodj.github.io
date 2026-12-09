@@ -23,6 +23,11 @@
   --selection-bg: #dfcdb3;
   --selection-fg: var(--fg);
 
+  // Callouts (Markdown alerts): info, tip, warning.
+  --callout-info: #4a6b8a;
+  --callout-tip: #5f6b2f;
+  --callout-warning: #a5612e;
+
   // Neon is a dark-mode-only effect.
   --glow-pink: none;
   --glow-blue: none;
@@ -68,6 +73,10 @@
   --selection-bg: rgba(255, 79, 163, 0.35);
   --selection-fg: #fff;
 
+  --callout-info: #3dd6ff;
+  --callout-tip: #7ee0a1;
+  --callout-warning: #ffa260;
+
   --glow-pink: 0 0 4px rgba(255, 79, 163, 0.55), 0 0 14px rgba(255, 79, 163, 0.25);
   --glow-blue: 0 0 4px rgba(61, 214, 255, 0.5), 0 0 14px rgba(61, 214, 255, 0.2);
   --glow-box: 0 0 0 1px rgba(61, 214, 255, 0.06), 0 0 28px -10px rgba(61, 214, 255, 0.35);
@@ -111,6 +120,10 @@
 
   --selection-bg: rgba(46, 230, 255, 0.3);
   --selection-fg: #fff;
+
+  --callout-info: #2ee6ff;
+  --callout-tip: #6ef2c0;
+  --callout-warning: #ff9a3c;
 
   // The names predate this palette: "pink" glows the accent, "blue" the prompt.
   --glow-pink: 0 0 4px rgba(46, 230, 255, 0.55), 0 0 14px rgba(46, 230, 255, 0.25);

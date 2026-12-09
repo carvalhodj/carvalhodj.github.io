@@ -1,0 +1,19 @@
+{{- /*
+  Blockquotes, plus callouts written as Markdown alerts:
+
+    > [!INFO] Optional title
+    > Explains a concept, or any aside.
+
+  Kinds: info, tip, warning. GitHub's names also work: note and important
+  are info, caution is warning. Any other kind is shown as info.
+*/ -}}
+{{- if eq .Type "alert" -}}
+  {{- $kinds := dict "info" "info" "note" "info" "important" "info" "tip" "tip" "warning" "warning" "caution" "warning" -}}
+  {{- $kind := index $kinds .AlertType | default "info" -}}
+  <aside class="callout callout--{{ $kind }}">
+    <p class="callout-title">{{ .AlertTitle | default (T (printf "callout_%s" $kind)) }}</p>
+    <div class="callout-body">{{ .Text }}</div>
+  </aside>
+{{- else -}}
+  <blockquote>{{ .Text }}</blockquote>
+{{- end -}}
