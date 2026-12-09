@@ -123,10 +123,6 @@
     color: var(--callout);
     font-weight: 600; // same typeface and size as the body text
 
-    &::before {
-      content: "■ ";
-    }
-
     // Markdown in a title (> [!INFO] What are **tokens**?) keeps its color.
     strong,
     em {
