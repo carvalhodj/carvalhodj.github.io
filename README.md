@@ -182,7 +182,7 @@ the language and a copy button. A block without a language is labelled
 ```
 ````
 
-Add `file` to show a file name next to the language. Long names are cut
+Add `file` to show a file name on the right, before the copy button. Long names are cut
 short with an ellipsis on narrow screens:
 
 ````md

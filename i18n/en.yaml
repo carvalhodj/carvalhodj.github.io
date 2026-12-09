@@ -57,9 +57,9 @@ not_found_hint: "Check the URL for typos, or the page may have moved."
 not_found_home: "Press any key to return home"
 
 # Callout labels (Markdown alerts: > [!INFO], > [!TIP], > [!WARNING]).
-callout_info: "info"
-callout_tip: "tip"
-callout_warning: "warning"
+callout_info: "Info"
+callout_tip: "Tip"
+callout_warning: "Warning"
 
 # Used by retro.js. {placeholders} are filled in at runtime.
 js_theme_to_dark: "Switch to dark theme"
