@@ -107,12 +107,21 @@ div.highlight {
   font-size: inherit;
 }
 
-// Chroma with line numbers (```go {linenos=table}).
+// Chroma with line numbers (```go {linenos=table}). The table grows to the
+// longest line, so its wrapper scrolls instead of each <pre> inside it.
+.highlight > .chroma {
+  overflow-x: auto;
+}
+
 .highlight .lntable {
   width: 100%;
   border-spacing: 0;
-  display: table; // .prose makes tables blocks for scrolling; this one scrolls in its <pre>
+  display: table; // .prose makes tables blocks for scrolling; this one scrolls in .chroma
   font-size: inherit;
+
+  pre {
+    overflow: visible;
+  }
 
   td {
     padding: 0;
@@ -122,6 +131,14 @@ div.highlight {
 
   .lntd:last-child {
     width: 100%;
+  }
+
+  // The line numbers stay put while the code scrolls sideways.
+  .lntd:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-code);
   }
 
   .lntd:first-child pre {
